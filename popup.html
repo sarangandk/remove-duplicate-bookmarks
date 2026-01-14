@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Bookmarks Remover</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bookmark Cleaner</h1>
+            <p class="subtitle">Find and remove duplicates</p>
+        </header>
+
+        <div class="actions">
+            <button id="scan-btn" class="btn primary">
+                <span class="icon">🔍</span> Scan for Duplicates
+            </button>
+        </div>
+
+        <div id="results-area" class="results hidden">
+            <div class="results-header">
+                <h2 id="count-display">0 Duplicates Found</h2>
+                <div class="selection-controls">
+                    <button id="select-all-btn" class="btn text">Select All</button>
+                    <button id="deselect-all-btn" class="btn text">Deselect All</button>
+                </div>
+            </div>
+            <ul id="duplicate-list" class="duplicate-list">
+                <!-- Items will be injected here -->
+            </ul>
+            <div class="footer-actions">
+                <button id="delete-btn" class="btn danger" disabled>
+                    Delete Selected (<span id="selected-count">0</span>)
+                </button>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Scanning bookmarks...</p>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+            <span class="icon">✨</span>
+            <p>No duplicates found!</p>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
